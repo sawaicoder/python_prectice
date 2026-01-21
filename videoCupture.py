@@ -1,0 +1,19 @@
+import cv2
+video=cv2.VideoCapture(0)
+
+while True:
+    ret,frame=video.read()
+
+    if not ret:
+        print("cemra not working")
+        break
+    frame=cv2.flip(frame,1)
+    gray=cv2.cvtColor(frame,cv2.COLOR_BGR2GRAY)
+    
+    cv2.imshow("Webcam",frame)
+    
+    if cv2.waitKey(1)&0xff==ord('q'):
+        break
+
+video.release()
+cv2.destroyAllWindows()
